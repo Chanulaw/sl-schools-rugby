@@ -5,6 +5,7 @@ import { useLiveData } from '../lib/useLiveData.js'
 import { useLookups } from '../lib/useLookups.js'
 import { useFavorites } from '../lib/prefs.js'
 import MatchCard from '../components/MatchCard.jsx'
+import { PitchBackdrop, LivePulseDot } from '../components/RugbyDecor.jsx'
 import { initials } from './Players.jsx'
 
 function FavoriteSchoolsSection({ teams, matches }) {
@@ -130,14 +131,18 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-pitch text-cream">
-        <div className="max-w-6xl mx-auto px-5 py-16 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+      <section className="relative overflow-hidden bg-pitch pitch-turf text-cream">
+        <PitchBackdrop />
+        <div className="relative z-10 max-w-6xl mx-auto px-5 py-16 md:py-20 grid md:grid-cols-2 gap-10 items-center">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <p className="text-gold-light font-semibold tracking-wide mb-3">2026 SEASON</p>
+            <p className="inline-flex items-center gap-2 text-gold-light font-semibold tracking-wide mb-3">
+              {liveMatches.length > 0 && <LivePulseDot />}
+              2026 SEASON {liveMatches.length > 0 ? `· ${liveMatches.length} LIVE NOW` : ''}
+            </p>
             <h1 className="font-display text-5xl md:text-6xl leading-[1.05] mb-5">
               SCHOOLS RUGBY,
               <br />
@@ -207,7 +212,13 @@ export default function Home() {
       </section>
 
       {/* Featured Tournaments + Top Scorers */}
-      <section className="max-w-6xl mx-auto px-5 pt-16 grid lg:grid-cols-5 gap-8">
+      <motion.section
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.45, ease: 'easeOut' }}
+        className="max-w-6xl mx-auto px-5 pt-16 grid lg:grid-cols-5 gap-8"
+      >
         <div className="lg:col-span-3">
           <div className="flex items-baseline justify-between mb-5">
             <h2 className="font-display text-3xl">TOURNAMENTS</h2>
@@ -283,7 +294,7 @@ export default function Home() {
             )}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Latest News */}
       <section className="max-w-6xl mx-auto px-5 py-16">

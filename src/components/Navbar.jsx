@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useIsAdmin } from '../lib/auth.js'
 import { useTheme } from '../lib/prefs.js'
 import GlobalSearch from './GlobalSearch.jsx'
+import { RugbyBall } from './RugbyDecor.jsx'
 
 const links = [
   { to: '/', label: 'Home', end: true },
@@ -42,8 +44,15 @@ export default function Navbar() {
     <>
       <header className="bg-pitch text-cream sticky top-0 z-40 shadow-lg shadow-black/20">
         <div className="max-w-6xl mx-auto px-4 sm:px-5 flex items-center justify-between h-16 gap-3">
-          <NavLink to="/" className="font-display text-xl sm:text-2xl tracking-wide shrink-0">
-            SL SCHOOLS RUGBY
+          <NavLink to="/" className="group flex items-center gap-2.5 font-display text-xl sm:text-2xl tracking-wide shrink-0">
+            <motion.span
+              whileHover={{ rotate: 360, scale: 1.12 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 16 }}
+              className="text-gold-light inline-flex"
+            >
+              <RugbyBall className="w-7 h-5" />
+            </motion.span>
+            <span>SL SCHOOLS RUGBY</span>
           </NavLink>
 
           {/* Desktop Navigation */}
@@ -125,32 +134,40 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Drawer */}
-        {menuOpen && (
-          <nav className="lg:hidden border-t border-cream/10 bg-pitch-dark px-4 py-3 space-y-1">
-            {links.map((l) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                end={l.end}
-                className={({ isActive }) =>
-                  `block px-3 py-2.5 rounded text-sm font-semibold tracking-wide transition-colors ${
-                    isActive ? 'bg-gold text-ink' : 'hover:bg-pitch-light'
-                  }`
-                }
-              >
-                {l.label}
-              </NavLink>
-            ))}
-            {admin && (
-              <NavLink
-                to="/admin"
-                className="block px-3 py-2.5 rounded text-sm font-semibold border border-gold/60 text-gold hover:bg-gold hover:text-ink transition-colors"
-              >
-                Admin
-              </NavLink>
-            )}
-          </nav>
-        )}
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.nav
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              className="lg:hidden overflow-hidden border-t border-cream/10 bg-pitch-dark px-4 py-3 space-y-1"
+            >
+              {links.map((l) => (
+                <NavLink
+                  key={l.to}
+                  to={l.to}
+                  end={l.end}
+                  className={({ isActive }) =>
+                    `block px-3 py-2.5 rounded text-sm font-semibold tracking-wide transition-colors ${
+                      isActive ? 'bg-gold text-ink' : 'hover:bg-pitch-light'
+                    }`
+                  }
+                >
+                  {l.label}
+                </NavLink>
+              ))}
+              {admin && (
+                <NavLink
+                  to="/admin"
+                  className="block px-3 py-2.5 rounded text-sm font-semibold border border-gold/60 text-gold hover:bg-gold hover:text-ink transition-colors"
+                >
+                  Admin
+                </NavLink>
+              )}
+            </motion.nav>
+          )}
+        </AnimatePresence>
       </header>
 
       <GlobalSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
