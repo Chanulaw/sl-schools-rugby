@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F4F0E4;
+  color: #1A1A18;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Dark mode theme overrides so every page & card adapts cleanly */
+html.dark body {
+  background-color: #0F1714;
+  color: #F2EFE6;
+}
+
+html.dark .bg-white {
+  background-color: #17231F;
+}
+
+html.dark .text-ink {
+  color: #F2EFE6;
+}
+
+html.dark .bg-gold.text-ink,
+html.dark .bg-gold .text-ink,
+html.dark .hover\:bg-gold:hover.hover\:text-ink:hover {
+  color: #1A1A18;
+}
+
+html.dark .text-ink\/70 {
+  color: rgba(242, 239, 230, 0.78);
+}
+
+html.dark .text-ink\/60 {
+  color: rgba(242, 239, 230, 0.66);
+}
+
+html.dark .text-ink\/50 {
+  color: rgba(242, 239, 230, 0.55);
+}
+
+html.dark .text-ink\/40 {
+  color: rgba(242, 239, 230, 0.45);
+}
+
+html.dark .text-pitch {
+  color: #7FD4AE;
+}
+
+html.dark .border-ink\/10 {
+  border-color: rgba(242, 239, 230, 0.12);
+}
+
+html.dark .border-ink\/15 {
+  border-color: rgba(242, 239, 230, 0.16);
+}
+
+html.dark .border-ink\/20 {
+  border-color: rgba(242, 239, 230, 0.22);
+}
+
+html.dark .divide-ink\/10 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(242, 239, 230, 0.12);
+}
+
+html.dark input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='file']),
+html.dark select,
+html.dark textarea {
+  background-color: #121D19;
+  color: #F2EFE6;
+  border-color: rgba(242, 239, 230, 0.2);
+}
+
+/* Scoreboard-style flicker used only once, on the live dot */
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot {
+  animation: pulse-live 1.4s ease-in-out infinite;
+}
+
+/* Subtle grain/texture line under section headers, like a pitch marking */
+.pitch-rule {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #C99A2E 0px,
+    #C99A2E 14px,
+    transparent 14px,
+    transparent 24px
+  );
+  height: 3px;
+}
