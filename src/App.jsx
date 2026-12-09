@@ -11,6 +11,7 @@ import Tournament from './pages/Tournament.jsx'
 import Leaderboards from './pages/Leaderboards.jsx'
 import School from './pages/School.jsx'
 import Matches from './pages/Matches.jsx'
+import MatchCentre from './pages/MatchCentre.jsx'
 import News from './pages/News.jsx'
 import Admin from './pages/Admin.jsx'
 
@@ -36,6 +37,7 @@ export default function App() {
             <Route path="/leaderboards" element={<Leaderboards />} />
             <Route path="/schools/:id" element={<School />} />
             <Route path="/matches" element={<Matches />} />
+            <Route path="/matches/:id" element={<MatchCentre />} />
             <Route path="/news" element={<News />} />
             <Route path="/admin" element={<Admin />} />
           </Routes>

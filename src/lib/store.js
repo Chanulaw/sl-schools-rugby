@@ -38,6 +38,15 @@ export const ROUNDS = [
 
 export const KNOCKOUT_ORDER = ['Round of 16', 'Quarter-final', 'Semi-final', 'Third place', 'Final']
 
+export const MATCH_EVENT_TYPES = [
+  { id: 'try', label: 'Try', short: 'TRY', points: 5, badge: 'bg-pitch text-cream' },
+  { id: 'conversion', label: 'Conversion', short: 'CONV', points: 2, badge: 'bg-gold text-ink' },
+  { id: 'penalty', label: 'Penalty', short: 'PEN', points: 3, badge: 'bg-gold/80 text-ink' },
+  { id: 'drop_goal', label: 'Drop Goal', short: 'DG', points: 3, badge: 'bg-pitch-light text-cream' },
+  { id: 'yellow_card', label: 'Yellow Card', short: 'YC', points: 0, badge: 'bg-yellow-300 text-yellow-950' },
+  { id: 'red_card', label: 'Red Card', short: 'RC', points: 0, badge: 'bg-red-600 text-white' },
+]
+
 export const POSITIONS = [
   'Loosehead Prop', 'Hooker', 'Tighthead Prop', 'Lock', 'Blindside Flanker',
   'Openside Flanker', 'Number 8', 'Scrum-half', 'Fly-half', 'Inside Centre',
@@ -149,13 +158,18 @@ const TABLES = {
       scoreA: r.score_a ?? 0, scoreB: r.score_b ?? 0,
       status: r.status || 'upcoming', minute: r.minute ?? 0,
       venue: r.venue || '', kickoff: r.kickoff || '',
+      referee: r.referee || '', summary: r.summary || '',
+      events: Array.isArray(r.events) ? r.events : [],
     }),
     toDb: (x, i) => ({
       id: x.id, tournament_id: x.tournamentId, division: x.division || '', round: x.round || '',
       team_a: x.teamA || '', team_b: x.teamB || '',
       score_a: intOrZero(x.scoreA), score_b: intOrZero(x.scoreB),
       status: x.status || 'upcoming', minute: intOrZero(x.minute),
-      venue: x.venue || '', kickoff: x.kickoff || '', sort_order: i + 1,
+      venue: x.venue || '', kickoff: x.kickoff || '',
+      referee: x.referee || '', summary: x.summary || '',
+      events: Array.isArray(x.events) ? x.events : [],
+      sort_order: i + 1,
     }),
   },
   news: {

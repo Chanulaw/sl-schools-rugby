@@ -5,6 +5,7 @@ import { useLiveData } from '../lib/useLiveData.js'
 import { useLookups } from '../lib/useLookups.js'
 import { useFavorites } from '../lib/prefs.js'
 import MatchCard from '../components/MatchCard.jsx'
+import StartingXVPitch from '../components/StartingXVPitch.jsx'
 import { PlayerCard, initials } from './Players.jsx'
 
 export default function School() {
@@ -14,7 +15,7 @@ export default function School() {
   const allMatches = useLiveData(getMatches)
   const { divisionById, tournamentById, tournamentLabel } = useLookups()
   const { isFavorite, toggleFavorite } = useFavorites()
-  const [tab, setTab] = useState('squad')
+  const [tab, setTab] = useState('pitch')
 
   const school = teams.find((t) => t.id === id)
   if (!school) {
@@ -57,6 +58,7 @@ export default function School() {
   const played = (school.wins || 0) + (school.losses || 0) + (school.draws || 0)
 
   const TABS = [
+    { id: 'pitch', label: 'Starting XV Pitch' },
     { id: 'squad', label: `Squad (${squad.length})` },
     { id: 'matches', label: `Matches (${matches.length})` },
     { id: 'leaders', label: `Top Performers (${topScorers.length})` },
@@ -159,6 +161,8 @@ export default function School() {
             </button>
           ))}
         </div>
+
+        {tab === 'pitch' && <StartingXVPitch school={school} squad={squad} />}
 
         {tab === 'squad' && (
           squad.length > 0 ? (

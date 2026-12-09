@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import SchoolBadge from './SchoolBadge.jsx'
 
 // One standings table (used for a division / pool).
 export default function StandingsTable({ title, teams }) {
@@ -37,10 +38,13 @@ export default function StandingsTable({ title, teams }) {
               const played = (t.wins || 0) + (t.draws || 0) + (t.losses || 0)
               return (
                 <tr key={t.id} className={i % 2 ? 'bg-ink/[0.02]' : ''}>
-                  <td className="px-4 py-3 text-ink/50">{i + 1}</td>
+                  <td className="px-4 py-3 text-ink/50 font-semibold border-l-4" style={{ borderLeftColor: t.color || '#173A2E' }}>
+                    {i + 1}
+                  </td>
                   <td className="px-4 py-3 font-semibold">
-                    <Link to={`/schools/${t.id}`} className="hover:text-pitch hover:underline">
-                      {t.name}
+                    <Link to={`/schools/${t.id}`} className="inline-flex items-center gap-2.5 hover:text-pitch hover:underline">
+                      <SchoolBadge school={t} size="sm" />
+                      <span>{t.name}</span>
                     </Link>
                   </td>
                   <td className="px-3 py-3 text-center text-ink/70">{played}</td>

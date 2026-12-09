@@ -4,6 +4,7 @@ import { getTeams, getPlayers, playerPoints } from '../lib/store.js'
 import { useLiveData } from '../lib/useLiveData.js'
 import { useLookups } from '../lib/useLookups.js'
 import TournamentFilter from '../components/TournamentFilter.jsx'
+import SchoolBadge from '../components/SchoolBadge.jsx'
 import { initials } from './Players.jsx'
 
 function kickingPoints(p) {
@@ -198,8 +199,9 @@ export default function Leaderboards() {
                         </div>
                       </td>
                       <td className="px-4 py-3">
-                        <Link to={`/schools/${team.id}`} className="font-semibold text-pitch hover:underline">
-                          {team.name}
+                        <Link to={`/schools/${team.id}`} className="inline-flex items-center gap-2 font-semibold text-pitch hover:underline">
+                          <SchoolBadge school={team} size="xs" />
+                          <span>{team.name}</span>
                         </Link>
                       </td>
                       <td className="px-4 py-3 text-center text-ink/70">{p.matches || 0}</td>

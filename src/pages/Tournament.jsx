@@ -5,19 +5,35 @@ import { useLiveData } from '../lib/useLiveData.js'
 import { useLookups } from '../lib/useLookups.js'
 import MatchCard from '../components/MatchCard.jsx'
 import StandingsTable from '../components/StandingsTable.jsx'
+import SchoolBadge from '../components/SchoolBadge.jsx'
 
-function BracketMatch({ match }) {
+function BracketMatch({ match, findTeamByName }) {
   const done = match.status === 'finished'
   const live = match.status === 'live'
   const showScore = match.status !== 'upcoming'
   const winA = done && match.scoreA > match.scoreB
   const winB = done && match.scoreB > match.scoreA
-  const row = (name, score, win) => (
-    <div className={`flex justify-between gap-3 px-3 py-2 ${win ? 'font-bold text-pitch' : ''}`}>
-      <span className="truncate">{name}</span>
-      <span className="font-display">{showScore ? score : ''}</span>
-    </div>
-  )
+  const row = (name, score, win) => {
+    const school = findTeamByName(name)
+    return (
+      <div
+        className={`flex items-center justify-between gap-2 px-3 py-2 border-l-[3px] ${win ? 'font-bold text-pitch' : ''}`}
+        style={{ borderLeftColor: school?.color || 'transparent' }}
+      >
+        <span className="flex items-center gap-2 min-w-0">
+          <SchoolBadge school={school} name={name} size="xs" />
+          {school ? (
+            <Link to={`/schools/${school.id}`} className="truncate hover:underline">
+              {name}
+            </Link>
+          ) : (
+            <span className="truncate">{name}</span>
+          )}
+        </span>
+        <span className="font-display shrink-0">{showScore ? score : ''}</span>
+      </div>
+    )
+  }
   return (
     <div className={`bg-white border rounded-lg text-sm divide-y divide-ink/10 ${live ? 'border-red-400' : 'border-ink/10'}`}>
       {row(match.teamA, match.scoreA, winA)}
@@ -30,7 +46,7 @@ function BracketMatch({ match }) {
   )
 }
 
-function Bracket({ matches }) {
+function Bracket({ matches, findTeamByName }) {
   const rounds = KNOCKOUT_ORDER
     .map((r) => ({ round: r, items: matches.filter((m) => m.round === r) }))
     .filter((r) => r.items.length)
@@ -42,7 +58,7 @@ function Bracket({ matches }) {
           <div key={round} className="w-64 flex flex-col">
             <h3 className="font-display text-lg mb-3 text-center">{round.toUpperCase()}</h3>
             <div className="flex-1 flex flex-col justify-around gap-4">
-              {items.map((m) => <BracketMatch key={m.id} match={m} />)}
+              {items.map((m) => <BracketMatch key={m.id} match={m} findTeamByName={findTeamByName} />)}
             </div>
           </div>
         ))}
@@ -71,7 +87,7 @@ function Fixtures({ matches }) {
 
 export default function Tournament() {
   const { id } = useParams()
-  const { tournamentById, ageGroupById, divisions, typeLabel } = useLookups()
+  const { tournamentById, ageGroupById, divisions, typeLabel, findTeamByName } = useLookups()
   const allMatches = useLiveData(getMatches)
   const teams = useLiveData(getTeams)
   const tournament = tournamentById[id]
@@ -126,7 +142,7 @@ export default function Tournament() {
           ))}
         </div>
 
-        {active === 'bracket' && <Bracket matches={matches} />}
+        {active === 'bracket' && <Bracket matches={matches} findTeamByName={findTeamByName} />}
         {active === 'standings' &&
           tDivisions.map((d) => (
             <StandingsTable
