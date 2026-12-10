@@ -99,6 +99,7 @@ export default function MatchCard({ match }) {
         <TeamSide name={match.teamA} school={schoolA} align="right" winner={winA} />
         <Link
           to={`/matches/${match.id}`}
+          aria-live={isLive ? 'polite' : undefined}
           className="flex items-center justify-center gap-1.5 font-display text-3xl shrink-0 hover:text-pitch transition-colors"
           title="Open Match Centre"
         >

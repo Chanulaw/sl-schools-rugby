@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/thepapare/(.*)", "destination": "/api/thepapare?path=$1" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

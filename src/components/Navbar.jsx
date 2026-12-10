@@ -118,6 +118,8 @@ export default function Navbar() {
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
               className="lg:hidden p-2 rounded border border-cream/20 hover:bg-pitch-light transition-colors"
             >
               {menuOpen ? (
@@ -137,6 +139,8 @@ export default function Navbar() {
         <AnimatePresence>
           {menuOpen && (
             <motion.nav
+              id="mobile-nav"
+              aria-label="Mobile navigation"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}

@@ -21,7 +21,7 @@ if (isSupabaseConfigured) {
 }
 
 export function isAdmin() {
-  return Boolean(currentUser && !currentUser.is_anonymous)
+  return Boolean(currentUser && !currentUser.is_anonymous && currentUser.app_metadata?.role === 'admin')
 }
 
 export async function login(email, password) {
@@ -34,6 +34,12 @@ export async function login(email, password) {
   })
   if (error) {
     return { ok: false, error: error.message }
+  }
+  if (data.user?.app_metadata?.role !== 'admin') {
+    await supabase.auth.signOut()
+    currentUser = null
+    window.dispatchEvent(new Event(AUTH_EVENT))
+    return { ok: false, error: 'This account does not have admin privileges.' }
   }
   currentUser = data.user
   authReady = true

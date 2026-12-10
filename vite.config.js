@@ -16,4 +16,15 @@ export default defineConfig({
   plugins: [react()],
   server: { proxy: thePapareProxy },
   preview: { proxy: thePapareProxy },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-motion': ['framer-motion'],
+          'vendor-supabase': ['@supabase/supabase-js'],
+        },
+      },
+    },
+  },
 })

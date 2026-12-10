@@ -11,6 +11,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase, isSupabaseConfigured } from './supabase.js'
+export { playerPoints, kickingPoints } from './rugbyLogic.js'
 
 const KEYS = {
   ageGroups: 'rugby_age_groups',
@@ -71,15 +72,6 @@ export const EMPTY_PLAYER_STATS = {
   dropGoals: 0,
   yellowCards: 0,
   redCards: 0,
-}
-
-export function playerPoints(p) {
-  return (
-    (Number(p.tries) || 0) * 5 +
-    (Number(p.conversions) || 0) * 2 +
-    (Number(p.penalties) || 0) * 3 +
-    (Number(p.dropGoals) || 0) * 3
-  )
 }
 
 // --- Row mappers (JS camelCase <-> Postgres snake_case) --------------------
