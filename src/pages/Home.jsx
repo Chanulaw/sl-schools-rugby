@@ -178,7 +178,7 @@ export default function Home() {
                     ? 'Next match up'
                     : 'Latest result'}
               </p>
-              <MatchCard match={heroMatch} />
+              <MatchCard match={heroMatch} variant="hero" />
             </motion.div>
           ) : (
             <div className="bg-pitch-light/40 border border-cream/10 rounded-lg p-8 text-center text-cream/70">
